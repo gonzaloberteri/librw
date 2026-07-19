@@ -193,6 +193,7 @@ im2DRenderIndexedPrimitive(PrimitiveType primType,
 
 
 static Shader *im3dShader;
+Shader *im3dOverrideShader;
 static AttribDesc im3dattribDesc[4] = {
 	{ ATTRIB_POS,        GL_FLOAT,         GL_FALSE, 3,
 		sizeof(Im3DVertex), 0 },
@@ -259,7 +260,9 @@ im3DTransform(void *vertices, int32 numVertices, Matrix *world, uint32 flags)
 		world = &ident;
 	}
 	setWorldMatrix(world);
-	if(flags & im3d::LIGHTING){
+	if(im3dOverrideShader)
+		im3dOverrideShader->use();
+	else if(flags & im3d::LIGHTING){
 		setMaterial(im3dMaterialColor, im3dSurfaceProps);
 		int32 vsBits = lightingCB();
 		defaultShader_fullLight->use();

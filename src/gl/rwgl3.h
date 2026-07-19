@@ -191,6 +191,7 @@ extern const char *header_vert_src;
 extern const char *header_frag_src;
 
 extern Shader *im2dOverrideShader;
+extern Shader *im3dOverrideShader;
 
 // per Scene
 void setProjectionMatrix(float32*);
